@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en" data-mood="crimson">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nyx Creations // Naitik Rajput — Video Editor &amp; Visual Storyteller</title>
+  <meta name="description" content="Dark cinematic portfolio of Naitik Rajput (Nyx Creations) — Video Editor, Motion Designer & Content Creator." />
+
+  <!-- Contrasting Fonts: Syne (Display) + Cormorant Garamond (Mysterious Editorial Italic) + Space Grotesk (UI) + JetBrains Mono (Timecode) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Framing Fixes for New Hero Portrait & Uncropped Third Photo -->
+  <style>
+    .portrait-img {
+      object-position: center 8%;
+    }
+    .why-photo-shell {
+      align-self: center;
+      width: 100%;
+      max-width: 420px;
+      margin-inline: auto;
+    }
+    .why-photo-box {
+      height: auto;
+      min-height: unset;
+    }
+    .why-photo-box img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <!-- ==================== NOIR SHUTTER PRELOADER ==================== -->
+  <div id="preloader" class="preloader">
+    <div class="curtain curtain-top"></div>
+    <div class="curtain curtain-bottom"></div>
+    <div class="preloader-box">
+      <div class="pre-rec"><span class="rec-dot"></span> ENTERING THE DARKROOM</div>
+      <div class="pre-brand">Nyx <span>Creations</span></div>
+      <div class="pre-tc" id="preTimecode">00:00:00:00</div>
+      <div class="pre-bar"><div class="pre-fill" id="preFill"></div></div>
+    </div>
+  </div>
+
+  <!-- ==================== MYSTERY ATMOSPHERE LAYERS ==================== -->
+  <div class="noir-bg" aria-hidden="true">
+    <div class="mist mist-1"></div>
+    <div class="mist mist-2"></div>
+    <div class="mist mist-3"></div>
+    <div class="vignette"></div>
+    <div class="subtle-grid"></div>
+    <div class="film-grain"></div>
+  </div>
+
+  <!-- Ambient Floating Embers + Subtle Mouse Torch Canvas -->
+  <canvas id="noirCanvas" class="noir-canvas"></canvas>
+
+  <!-- Scroll Playhead Bar -->
+  <div class="scroll-line" id="scrollLine"></div>
+
+  <!-- Custom Desktop Cursor -->
+  <div class="cur-dot" id="curDot"></div>
+  <div class="cur-ring" id="curRing"><span id="curLabel"></span></div>
+
+  <!-- ==================== FLOATING NOIR NAVBAR ==================== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-shell">
+      <a href="#home" class="brand" data-cursor="HOME">
+        <span class="brand-sigil"><i class="fa-solid fa-play"></i></span>
+        <span class="brand-txt">Nyx <em>Creations</em></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active">Main</a>
+        <a href="#craft-reel" class="nav-link">Editing Craft</a>
+        <a href="#brands" class="nav-link">Brands</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#why-me" class="nav-link">Why Work With Me</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-right">
+        <!-- Dark Mystery Palette Switcher -->
+        <div class="mood-switcher" title="Switch Dark Mystery Mood">
+          <button class="mood-dot active" data-mood-set="crimson" aria-label="Obsidian Crimson" data-cursor="CRIMSON"></button>
+          <button class="mood-dot" data-mood-set="phantom" aria-label="Phantom Violet" data-cursor="PHANTOM"></button>
+          <button class="mood-dot" data-mood-set="abyss" aria-label="Shadow Emerald" data-cursor="ABYSS"></button>
+        </div>
+
+        <a href="https://drive.google.com/drive/folders/1TFBDnFdundmxA5XQm4VmGrf-aE4f116k" target="_blank" rel="noopener noreferrer" class="nav-btn magnetic" data-cursor="VAULT">
+          <i class="fa-solid fa-film"></i>
+          <span>Full Vault</span>
+        </a>
+
+        <button class="burger" id="burger" aria-label="Toggle Navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 1. MAIN PAGE + CONTINUOUS VIDEO #1 (18s SHORT) ==================== -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="hero-top-grid">
+        <!-- Left Copy -->
+        <div class="hero-copy">
+          <div class="status-tag reveal">
+            <span class="rec-dot"></span>
+            <span>VIDEO EDITOR · CONTENT CREATOR · MOTION STORYTELLER</span>
+          </div>
+
+          <h1 class="hero-title reveal">
+            <span class="row">SHADOW <em class="editorial-it">to</em></span>
+            <span class="row mystery-grad">CINEMA</span>
+            <span class="row ghost-stroke">EVERY FRAME.</span>
+          </h1>
+
+          <div class="scramble-strip reveal">
+            <span class="sc-key">CREDIT //</span>
+            <span id="scrambleRole" class="sc-val">NAITIK RAJPUT — VISUAL STORYTELLER</span>
+          </div>
+
+          <p class="hero-desc reveal">
+            I'm <strong>Naitik Rajput</strong> — a performance-driven <strong>Video Editor &amp; Content Creator</strong> crafting high-retention short-form reels, talking-head edits, and atmospheric visual stories for modern brands, agencies, and industry leaders.
+          </p>
+
+          <div class="hero-actions reveal">
+            <a href="https://drive.google.com/drive/folders/1TFBDnFdundmxA5XQm4VmGrf-aE4f116k" target="_blank" rel="noopener noreferrer" class="btn-noir magnetic" data-cursor="WATCH">
+              <i class="fa-solid fa-circle-play"></i>
+              <span>Open Full Portfolio</span>
+            </a>
+            <a href="https://wa.me/917987301274?text=Hi%20Naitik!%20I%20saw%20your%20video%20editing%20portfolio%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="btn-ghost-wa magnetic" data-cursor="WHATSAPP">
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>WhatsApp Direct</span>
+            </a>
+          </div>
+
+          <div class="hero-footnote reveal">
+            <span><i class="fa-solid fa-location-dot"></i> Jabalpur, MP · Remote Worldwide</span>
+            <span><i class="fa-solid fa-scissors"></i> Premiere Pro · CapCut · Canva · AI</span>
+          </div>
+        </div>
+
+        <!-- Right: Main Page Portrait (PHOTO #1: New Blazer & Sunglasses Portrait -> assets/hero-photo.jpg) -->
+        <div class="hero-portrait-col reveal">
+          <div class="portrait-frame" id="heroTilt" data-cursor="PORTRAIT">
+            <div class="conic-shadow-ring"></div>
+            <div class="portrait-inner">
+              <div class="glare-layer" id="heroGlare"></div>
+              <img
+                src="assets/hero-photo.jpg"
+                alt="Naitik Rajput — Video Editor"
+                class="portrait-img"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="media-fallback">
+                <i class="fa-solid fa-user-secret"></i>
+                <span>Save your new hero photo as <code>assets/hero-photo.jpg</code></span>
+              </div>
+
+              <!-- Subtle Camera HUD -->
+              <div class="cam-hud-top">
+                <span class="hud-rec"><span class="rec-dot"></span> REC</span>
+                <span class="hud-tc" id="heroTimecode">00:00:00:00</span>
+              </div>
+              <div class="cam-hud-bot">
+                <div>
+                  <div class="hud-name">NAITIK RAJPUT</div>
+                  <div class="hud-sub">Director's Cut · 4K 60FPS</div>
+                </div>
+                <span class="hud-iso">RAW</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTINUOUS VIDEO SHOWCASE #1 (18 SEC SHORT VIDEO - WIDESCREEN 16:9) -->
+      <div class="hero-cinema-deck noir-card reveal">
+        <div class="spot-glow"></div>
+        <div class="deck-bar">
+          <div class="deck-left">
+            <span class="live-pill"><span class="rec-dot"></span> LOOPING REEL 01</span>
+            <span class="deck-title">18-Second Cinematic Edit · Rotoscoping, Speed-Ramps &amp; Telemetry GFX</span>
+          </div>
+          <div class="deck-controls">
+            <button type="button" class="audio-toggle" data-video="vidShort" data-cursor="SOUND">
+              <i class="fa-solid fa-volume-xmark"></i>
+              <span>Unmute Audio</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="widescreen-stage">
+          <video
+            id="vidShort"
+            class="showcase-video"
+            src="assets/video-short.mp4"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+          <div class="video-vignette"></div>
+          <div class="video-overlay-caption">
+            <span class="vc-tag">FEATURED 18s SHORT</span>
+            <p>Atmospheric pacing, subject masking, and cinematic typography designed to command immediate attention.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DARK FILMSTRIP MARQUEE ==================== -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-set">
+        <span>SHORT-FORM REELS</span><i class="fa-solid fa-diamond"></i>
+        <span class="it-m">Adobe Premiere Pro</span><i class="fa-solid fa-diamond"></i>
+        <span>MOTION GRAPHICS</span><i class="fa-solid fa-diamond"></i>
+        <span class="it-m">CapCut Pro</span><i class="fa-solid fa-diamond"></i>
+        <span>TALKING-HEAD EDITS</span><i class="fa-solid fa-diamond"></i>
+        <span class="it-m">AI-Assisted Workflows</span><i class="fa-solid fa-diamond"></i>
+        <span>VISUAL STORYTELLING</span><i class="fa-solid fa-diamond"></i>
+        <span class="it-m">Canva Design</span><i class="fa-solid fa-diamond"></i>
+      </div>
+      <div class="marquee-set">
+        <span>SHORT-FORM REELS</span><i class="fa-solid fa-diamond"></i>
+        <span class="it-m">Adobe Premiere Pro</span><i class="fa-solid fa-diamond"></i>
+        <span>MOTION GRAPHICS</span><i class="fa-solid fa-diamond"></i>
+        <span class="it-m">CapCut Pro</span><i class="fa-solid fa-diamond"></i>
+        <span>TALKING-HEAD EDITS</span><i class="fa-solid fa-diamond"></i>
+        <span class="it-m">AI-Assisted Workflows</span><i class="fa-solid fa-diamond"></i>
+        <span>VISUAL STORYTELLING</span><i class="fa-solid fa-diamond"></i>
+        <span class="it-m">Canva Design</span><i class="fa-solid fa-diamond"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. EDITING CRAFT + CONTINUOUS VIDEO #2 (ROLO VIDEO) ==================== -->
+  <section id="craft-reel" class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">01 // THE EDITING SUITE</span>
+        <h2 class="sec-title">TALKING-HEAD <em class="editorial-it">to</em> <span class="mystery-grad">HYPNOTIC REEL</span></h2>
+        <p class="sec-sub">Watch how raw spoken footage becomes an international-grade retention engine through rhythmic cuts, B-roll storytelling, and kinetic captions.</p>
+      </div>
+
+      <div class="reel-feature-split">
+        <!-- Left: CONTINUOUS VIDEO #2 (ROLO VIDEO - VERTICAL 9:16) -->
+        <div class="vertical-reel-shell reveal">
+          <div class="reel-bezel">
+            <div class="reel-top-hud">
+              <span class="live-pill"><span class="rec-dot"></span> LOOPING REEL 02</span>
+              <button type="button" class="audio-toggle compact" data-video="vidRolo" data-cursor="SOUND">
+                <i class="fa-solid fa-volume-xmark"></i>
+                <span>Sound</span>
+              </button>
+            </div>
+
+            <div class="vertical-frame">
+              <video
+                id="vidRolo"
+                class="showcase-video"
+                src="assets/video-rolo.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              ></video>
+              <div class="reel-bottom-fade">
+                <span class="rb-kicker">ROLO CLIENT EDIT · 9:16</span>
+                <h4>Talking-Head + B-Roll + Dynamic Captions</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Playable NLE Timeline + Skills Breakdown -->
+        <div class="craft-right-col">
+          <!-- Interactive NLE Timeline -->
+          <div class="noir-card nle-box reveal">
+            <div class="spot-glow"></div>
+            <div class="nle-top">
+              <span class="nle-file"><i class="fa-solid fa-sliders"></i> ROLO_RETENTION_SEQ.prproj</span>
+              <div class="nle-btns">
+                <button type="button" class="nle-play" id="nlePlayBtn" data-cursor="PLAY">
+                  <i class="fa-solid fa-play"></i> <span>Play Breakdown</span>
+                </button>
+                <span class="nle-tc" id="nleTimecode">00:00:00:00</span>
+              </div>
+            </div>
+
+            <div class="nle-readout">
+              <span class="nle-step-tag" id="clipBadge">PHASE 01 · 0.0s – 3.0s</span>
+              <h3 id="clipTitle">Pattern-Interrupt Opening Hook</h3>
+              <p id="clipDesc">High-contrast highlighted captions and crisp pacing lock the viewer in from the very first spoken word.</p>
+              <div class="nle-tags" id="clipTools">
+                <span>Premiere Pro</span><span>Highlight Captions</span><span>SFX Punch</span>
+              </div>
+            </div>
+
+            <!-- Interactive Tracks -->
+            <div class="nle-tracks" id="nleTracks">
+              <div class="nle-head" id="nleHead"></div>
+              <div class="track-line">
+                <span class="tr-lbl">V2</span>
+                <div class="tr-clips">
+                  <button type="button" class="t-clip active" data-clip="0" style="width:25%">01 HOOK</button>
+                  <button type="button" class="t-clip" data-clip="1" style="width:27%">02 B-ROLL</button>
+                  <button type="button" class="t-clip" data-clip="2" style="width:26%">03 MOTION</button>
+                  <button type="button" class="t-clip" data-clip="3" style="width:22%">04 PAYOFF</button>
+                </div>
+              </div>
+              <div class="track-line">
+                <span class="tr-lbl">A1</span>
+                <div class="tr-wave" id="eqWave">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filterable Core Skills & Workflow -->
+          <div class="noir-card skills-box reveal">
+            <div class="spot-glow"></div>
+            <div class="sk-top">
+              <div>
+                <span class="sec-tag">CRAFT &amp; WORKFLOW</span>
+                <h3>Editing Arsenal</h3>
+              </div>
+              <div class="sk-filters" id="skillFilters">
+                <button class="sf-btn active" data-sf="all">All</button>
+                <button class="sf-btn" data-sf="craft">Editing</button>
+                <button class="sf-btn" data-sf="growth">Content</button>
+                <button class="sf-btn" data-sf="tools">Tools</button>
+              </div>
+            </div>
+
+            <div class="sk-grid" id="skillGrid">
+              <span class="sk-chip" data-cat="craft"><i class="fa-solid fa-scissors"></i> Video Editing</span>
+              <span class="sk-chip" data-cat="craft"><i class="fa-solid fa-mobile-screen"></i> Short-Form Reels</span>
+              <span class="sk-chip" data-cat="craft"><i class="fa-solid fa-wand-magic-sparkles"></i> Motion Graphics</span>
+              <span class="sk-chip" data-cat="craft"><i class="fa-solid fa-microphone-lines"></i> Talking-Head Videos</span>
+              <span class="sk-chip" data-cat="craft"><i class="fa-solid fa-book-open"></i> Creative Storytelling</span>
+              <span class="sk-chip" data-cat="growth"><i class="fa-solid fa-hashtag"></i> Social Media Content</span>
+              <span class="sk-chip" data-cat="growth"><i class="fa-solid fa-industry"></i> Product &amp; Industry Reels</span>
+              <span class="sk-chip" data-cat="growth"><i class="fa-solid fa-users"></i> Influencer Collaboration</span>
+              <span class="sk-chip" data-cat="growth"><i class="fa-solid fa-comments"></i> Client Communication</span>
+              <span class="sk-chip" data-cat="growth"><i class="fa-solid fa-table-list"></i> Data Entry</span>
+              <span class="sk-chip accent" data-cat="tools"><i class="fa-solid fa-film"></i> Adobe Premiere Pro</span>
+              <span class="sk-chip accent" data-cat="tools"><i class="fa-solid fa-clapperboard"></i> CapCut</span>
+              <span class="sk-chip accent" data-cat="tools"><i class="fa-solid fa-palette"></i> Canva</span>
+              <span class="sk-chip accent" data-cat="tools"><i class="fa-solid fa-microchip"></i> AI-Assisted Editing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. COMPANIES & BRANDS LOGOS ==================== -->
+  <section id="brands" class="section">
+    <div class="container">
+      <div class="sec-head center reveal">
+        <span class="sec-tag">02 // TRUSTED CREDITS</span>
+        <h2 class="sec-title">BRANDS <em class="editorial-it">in</em> THE <span class="mystery-grad">CREDITS</span></h2>
+        <p class="sec-sub">Trusted by B2B industry platforms, international media agencies, and fast-scaling e-commerce brands.</p>
+      </div>
+
+      <div class="logos-grid">
+        <div class="noir-card logo-card reveal" data-cursor="2026">
+          <div class="spot-glow"></div>
+          <div class="logo-plate">
+            <img src="assets/logo-plastic4trade.png" alt="Plastic4Trade Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span class="logo-fb">PLASTIC4TRADE</span>
+          </div>
+          <div class="logo-foot">
+            <strong>Plastic4Trade</strong>
+            <span>Ahmedabad · 2026 – Present</span>
+          </div>
+        </div>
+
+        <div class="noir-card logo-card reveal" data-cursor="2026">
+          <div class="spot-glow"></div>
+          <div class="logo-plate">
+            <img src="assets/logo-influx.png" alt="Influx Media Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span class="logo-fb">INFLUX MEDIA</span>
+          </div>
+          <div class="logo-foot">
+            <strong>Influx Media</strong>
+            <span>Junagadh · 2026</span>
+          </div>
+        </div>
+
+        <div class="noir-card logo-card reveal" data-cursor="2025">
+          <div class="spot-glow"></div>
+          <div class="logo-plate">
+            <img src="assets/logo-vivagifts.png" alt="VivaGifts Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span class="logo-fb">VIVAGIFTS</span>
+          </div>
+          <div class="logo-foot">
+            <strong>VivaGifts</strong>
+            <span>Jabalpur · 2025</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="freelance-bar reveal">
+        <span class="fb-lbl"><i class="fa-solid fa-clapperboard"></i> FREELANCE &amp; D2C CREDITS:</span>
+        <div class="fb-tags">
+          <span>WISHOVA</span>
+          <span>CLADOFLORA</span>
+          <span>SMALL BUSINESSES</span>
+          <span>INFLUENCER CAMPAIGNS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. WORK EXPERIENCE + PHOTO #2 ==================== -->
+  <section id="experience" class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">03 // PRODUCTION CHRONICLE</span>
+        <h2 class="sec-title">EXPERIENCE <em class="editorial-it">written</em> <span class="mystery-grad">IN RESULTS</span></h2>
+        <p class="sec-sub">Hands-on execution across industrial media, international agency accounts, and e-commerce social growth.</p>
+      </div>
+
+      <div class="exp-layout">
+        <!-- Sticky Left Creative Photo (PHOTO #2: Snapchat-414581777.jpg.jpeg -> assets/exp-photo.jpg) -->
+        <div class="exp-left-col reveal">
+          <div class="exp-portrait-card tilt-3d" data-cursor="DIRECTOR">
+            <div class="exp-portrait-inner">
+              <img
+                src="assets/exp-photo.jpg"
+                alt="Naitik Rajput — Creative Mood Portrait"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="media-fallback">
+                <i class="fa-solid fa-camera"></i>
+                <span>Place <code>Snapchat-414581777.jpg.jpeg</code> at <code>assets/exp-photo.jpg</code></span>
+              </div>
+              <div class="exp-photo-fade">
+                <span class="ep-kicker">BEHIND THE TIMELINE</span>
+                <h4>Precision in Every Cut</h4>
+                <p>Where dark aesthetics meet measurable social performance.</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="https://drive.google.com/drive/folders/1TFBDnFdundmxA5XQm4VmGrf-aE4f116k" target="_blank" rel="noopener noreferrer" class="noir-card vault-link" data-cursor="OPEN">
+            <div class="spot-glow"></div>
+            <div class="vl-ico"><i class="fa-brands fa-google-drive"></i></div>
+            <div class="vl-txt">
+              <span>ARCHIVE ACCESS</span>
+              <strong>Browse Full Video Portfolio Drive</strong>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square vl-arr"></i>
+          </a>
+        </div>
+
+        <!-- Right Experience Cards (2026 / 2026 / 2025) -->
+        <div class="exp-timeline" id="expTimeline">
+          <div class="exp-rail"><div class="exp-beam" id="expBeam"></div></div>
+
+          <!-- Plastic4Trade (2026 · Present) -->
+          <article class="exp-item reveal">
+            <div class="exp-node"><i class="fa-solid fa-fire"></i></div>
+            <div class="noir-card exp-card">
+              <div class="spot-glow"></div>
+              <div class="exp-card-top">
+                <div class="mini-logo-plate">
+                  <img src="assets/logo-plastic4trade.png" alt="Plastic4Trade" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+                  <span class="mini-fb">Plastic4Trade</span>
+                </div>
+                <span class="year-pill live">2026 · Present (2 Months)</span>
+              </div>
+
+              <h3>Content Creator / Video Editor</h3>
+              <div class="exp-org">Plastic4Trade · <span>Ahmedabad</span></div>
+
+              <div class="metric-callout">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Recent 30-day social traction: <strong>+9,000 Instagram</strong> &amp; <strong>+10,000 Facebook</strong> followers</span>
+              </div>
+
+              <ul class="exp-bullets">
+                <li>Create engaging, industry-focused video content covering the plastics and plastic-trade sectors.</li>
+                <li>Developed social-media reels and content strategies that helped generate 9,000 Instagram and 10,000 Facebook followers within 30 days.</li>
+                <li>Turn technical industry topics and trade exhibitions into accessible, high-retention videos for digital audiences.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Influx Media (2026) -->
+          <article class="exp-item reveal">
+            <div class="exp-node"><i class="fa-solid fa-globe"></i></div>
+            <div class="noir-card exp-card">
+              <div class="spot-glow"></div>
+              <div class="exp-card-top">
+                <div class="mini-logo-plate">
+                  <img src="assets/logo-influx.png" alt="Influx Media" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+                  <span class="mini-fb">Influx Media</span>
+                </div>
+                <span class="year-pill">2026 · 4 Months</span>
+              </div>
+
+              <h3>Video Editor / Media Support</h3>
+              <div class="exp-org">Influx Media · <span>Junagadh</span></div>
+
+              <ul class="exp-bullets">
+                <li>Edited high-retention <strong>talking-head videos</strong> and <strong>motion-graphics</strong> deliverables for digital platforms.</li>
+                <li>Worked directly with <strong>international clients</strong>, maintaining clear communication and consistent turnaround quality.</li>
+                <li>Handled accurate data-entry and media-support responsibilities alongside creative production.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- VivaGifts (2025) -->
+          <article class="exp-item reveal">
+            <div class="exp-node"><i class="fa-solid fa-gift"></i></div>
+            <div class="noir-card exp-card">
+              <div class="spot-glow"></div>
+              <div class="exp-card-top">
+                <div class="mini-logo-plate">
+                  <img src="assets/logo-vivagifts.png" alt="VivaGifts" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+                  <span class="mini-fb">VivaGifts</span>
+                </div>
+                <span class="year-pill">2025 · 13 Months</span>
+              </div>
+
+              <h3>Video Editor / Social Media Content</h3>
+              <div class="exp-org">VivaGifts · <span>Jabalpur</span></div>
+
+              <div class="metric-callout subtle">
+                <i class="fa-solid fa-users"></i>
+                <span>Contributed to scaling brand audience to approximately <strong>30K followers</strong></span>
+              </div>
+
+              <ul class="exp-bullets">
+                <li>Produced social-media-optimized product reels, promotional posts, and Instagram stories.</li>
+                <li>Built visual consistency across product launches and seasonal gifting campaigns.</li>
+                <li>Collaborated with influencers to amplify product reach and campaign engagement.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Freelance -->
+          <article class="exp-item reveal">
+            <div class="exp-node"><i class="fa-solid fa-bolt"></i></div>
+            <div class="noir-card exp-card">
+              <div class="spot-glow"></div>
+              <div class="exp-card-top">
+                <span class="fl-chip"><i class="fa-solid fa-star"></i> FREELANCE PROJECTS</span>
+                <span class="year-pill">2025 – 2026</span>
+              </div>
+
+              <h3>Independent Video Editor</h3>
+              <div class="exp-org">Wishova · CladoFlora · <span>Small Businesses</span></div>
+
+              <ul class="exp-bullets">
+                <li>Completed tailored editing projects for brands including <strong>Wishova</strong> and <strong>CladoFlora</strong>, as well as local businesses and creators.</li>
+                <li>Delivered platform-ready reels using <strong>CapCut</strong>, <strong>Adobe Premiere Pro</strong>, <strong>Canva</strong>, and <strong>AI-assisted workflows</strong>.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. WHY WORK WITH ME + PHOTO #3 + SILENT CONTINUOUS VIDEO #3 (EXHIBITION REEL) ==================== -->
+  <section id="why-me" class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="sec-tag">04 // THE UNSEEN ADVANTAGE</span>
+        <h2 class="sec-title">WHY YOU SHOULD <em class="editorial-it">work with</em> <span class="mystery-grad">ME</span></h2>
+        <p class="sec-sub">Anyone can drop presets on a timeline. I combine dark visual taste, AI-enhanced compositing, and real business storytelling.</p>
+      </div>
+
+      <!-- 3-Column Visual Showcase: Photo #3 + Interactive Value Engine + Silent Continuous Video #3 -->
+      <div class="why-trio">
+        <!-- Col 1: Photo #3 (1.jpeg -> assets/why-photo.jpg) -->
+        <div class="why-photo-shell tilt-3d reveal" data-cursor="MEET ME">
+          <div class="why-photo-box">
+            <img
+              src="assets/why-photo.jpg"
+              alt="Naitik Rajput Portrait"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="media-fallback">
+              <i class="fa-solid fa-user"></i>
+              <span>Place <code>1.jpeg</code> at <code>assets/why-photo.jpg</code></span>
+            </div>
+            <div class="why-photo-bar">
+              <span class="rec-dot"></span>
+              <span>Creative Partner, Not Just an Editor</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 2: Interactive Value Switcher -->
+        <div class="noir-card why-engine reveal">
+          <div class="spot-glow"></div>
+          <span class="sec-tag"><i class="fa-solid fa-compass"></i> SELECT YOUR CHALLENGE</span>
+          <h3>What Happens When We Collaborate</h3>
+
+          <div class="why-tabs" id="whyTabs">
+            <button class="w-tab active" data-why="b2b"><i class="fa-solid fa-industry"></i> Industrial &amp; Exhibition Reels</button>
+            <button class="w-tab" data-why="talking"><i class="fa-solid fa-microphone"></i> Talking-Head Retention</button>
+            <button class="w-tab" data-why="product"><i class="fa-solid fa-gem"></i> D2C Product Storytelling</button>
+            <button class="w-tab" data-why="speed"><i class="fa-solid fa-bolt"></i> AI-Boosted Speed</button>
+          </div>
+
+          <div class="why-readout" id="whyReadout">
+            <span class="wr-badge" id="wrBadge">COMPOSITE &amp; EVENT STORYTELLING</span>
+            <h4 id="wrTitle">Turning Technical B2B Events Into Scroll-Stoppers</h4>
+            <p id="wrDesc">
+              Look at the Plast Pack 2026 Indore exhibition reel playing right here—rotoscoped presenters, glowing outlines, animated venue backdrops, and crisp typography make industry announcements impossible to ignore.
+            </p>
+            <div class="wr-points" id="wrPoints">
+              <span><i class="fa-solid fa-check"></i> Rotoscoping &amp; background compositing</span>
+              <span><i class="fa-solid fa-check"></i> Clear visual storytelling for B2B buyers</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 3: SILENT CONTINUOUS VIDEO #3 (EXHIBITION REEL - VERTICAL 9:16, NO AUDIO CONTROLS) -->
+        <div class="vertical-reel-shell compact-reel reveal">
+          <div class="reel-bezel">
+            <div class="reel-top-hud">
+              <span class="live-pill"><span class="rec-dot"></span> LOOPING REEL 03</span>
+            </div>
+
+            <div class="vertical-frame">
+              <video
+                id="vidExhib"
+                class="showcase-video"
+                src="assets/video-exhibition.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              ></video>
+              <div class="reel-bottom-fade">
+                <span class="rb-kicker">EXHIBITION REEL · PLAST PACK 2026</span>
+                <h4>Rotoscope + Map GFX + Venue Compositing</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Pillars Row -->
+      <div class="pillars-row">
+        <div class="noir-card pillar-card reveal">
+          <div class="spot-glow"></div>
+          <div class="p-num">01</div>
+          <h3>Retention-First Pacing</h3>
+          <p>Every cut, zoom, caption pop, and sound cue is timed to eliminate dead air and hold viewer attention through the final second.</p>
+        </div>
+
+        <div class="noir-card pillar-card reveal">
+          <div class="spot-glow"></div>
+          <div class="p-num">02</div>
+          <h3>Cross-Niche Mastery</h3>
+          <p>From international fitness talking-heads and dark cinematic tributes to industrial trade exhibitions and e-commerce gifts.</p>
+        </div>
+
+        <div class="noir-card pillar-card reveal">
+          <div class="spot-glow"></div>
+          <div class="p-num">03</div>
+          <h3>Modern AI Workflow</h3>
+          <p>Combining Premiere Pro, CapCut, and Canva with AI-powered content tools delivers sharper visual concepts in faster turnaround times.</p>
+        </div>
+
+        <div class="noir-card pillar-card reveal">
+          <div class="spot-glow"></div>
+          <div class="p-num">04</div>
+          <h3>Zero-Friction Reliability</h3>
+          <p>Battle-tested with international clients and influencer teams—clear communication, structured revisions, and on-time delivery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. CONTACT SECTION (WHATSAPP +91 79873 01274) ==================== -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="noir-card contact-wrap reveal">
+        <div class="spot-glow"></div>
+
+        <div class="contact-left">
+          <span class="sec-tag">05 // DIRECT TRANSMISSION</span>
+          <h2 class="contact-title">LET'S CUT <em class="editorial-it">your</em> NEXT <span class="mystery-grad">SIGNATURE REEL.</span></h2>
+          <p class="contact-sub">
+            Have raw footage ready or need a dedicated monthly video editor? Message me directly on WhatsApp or send your brief right here.
+          </p>
+
+          <div class="channel-list">
+            <!-- WhatsApp Direct -->
+            <div class="ch-card wa-card">
+              <div class="ch-ico wa"><i class="fa-brands fa-whatsapp"></i></div>
+              <div class="ch-txt">
+                <span>WHATSAPP · FASTEST REPLY</span>
+                <strong>+91 79873 01274</strong>
+              </div>
+              <div class="ch-actions">
+                <a href="https://wa.me/917987301274?text=Hi%20Naitik!%20I%20checked%20your%20portfolio%20and%20want%20to%20work%20together." target="_blank" rel="noopener noreferrer" class="ch-btn wa-go" data-cursor="CHAT">Chat</a>
+                <button type="button" class="ch-btn copy-btn" data-copy="+91 79873 01274" data-label="WhatsApp number" data-cursor="COPY"><i class="fa-regular fa-copy"></i></button>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <button type="button" class="ch-card hoverable copy-btn" data-copy="theart4mis@gmail.com" data-label="Email" data-cursor="COPY">
+              <div class="ch-ico"><i class="fa-solid fa-envelope"></i></div>
+              <div class="ch-txt">
+                <span>EMAIL · CLICK TO COPY</span>
+                <strong>theart4mis@gmail.com</strong>
+              </div>
+              <i class="fa-regular fa-copy ch-end"></i>
+            </button>
+
+            <!-- Drive Portfolio -->
+            <a href="https://drive.google.com/drive/folders/1TFBDnFdundmxA5XQm4VmGrf-aE4f116k" target="_blank" rel="noopener noreferrer" class="ch-card hoverable" data-cursor="DRIVE">
+              <div class="ch-ico drive"><i class="fa-brands fa-google-drive"></i></div>
+              <div class="ch-txt">
+                <span>FULL SHOWREEL VAULT</span>
+                <strong>Open Google Drive Portfolio</strong>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square ch-end"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- WhatsApp Brief Form -->
+        <form id="waForm" class="brief-form">
+          <div class="bf-badge"><i class="fa-brands fa-whatsapp"></i> OPENS DIRECTLY IN MY WHATSAPP</div>
+
+          <div class="bf-field">
+            <label for="fName">Your Name / Brand</label>
+            <input type="text" id="fName" placeholder="e.g., Kabir · Agency / Brand" required />
+          </div>
+
+          <div class="bf-field">
+            <label for="fNeed">Edit Style Needed</label>
+            <select id="fNeed">
+              <option value="Short-Form Reels / Cinematic Edits">Short-Form Reels / Cinematic Edits</option>
+              <option value="Talking-Head + Dynamic Captions">Talking-Head + Dynamic Captions</option>
+              <option value="Exhibition / B2B / Product Reels">Exhibition / B2B / Product Reels</option>
+              <option value="Monthly Retainer / Full-Time Editor">Monthly Retainer / Full-Time Editor</option>
+            </select>
+          </div>
+
+          <div class="bf-field">
+            <label for="fMsg">Project Brief</label>
+            <textarea id="fMsg" rows="4" placeholder="Share your niche, timeline, or number of videos..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-noir full magnetic" data-cursor="SEND">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>Send Brief via WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/917987301274?text=Hi%20Naitik!%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20video%20editing."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="wa-float"
+    aria-label="WhatsApp Naitik Rajput"
+    data-cursor="CHAT"
+  >
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-row">
+      <div class="brand">
+        <span class="brand-sigil"><i class="fa-solid fa-play"></i></span>
+        <span class="brand-txt">Nyx <em>Creations</em></span>
+      </div>
+      <div class="foot-mid">&copy; <span id="yrNow">2026</span> Naitik Rajput · Jabalpur, Madhya Pradesh</div>
+      <div class="foot-links">
+        <a href="https://drive.google.com/drive/folders/1TFBDnFdundmxA5XQm4VmGrf-aE4f116k" target="_blank" rel="noopener noreferrer">Portfolio Drive</a>
+        <a href="https://wa.me/917987301274" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="#home">Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
